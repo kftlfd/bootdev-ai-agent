@@ -8,10 +8,12 @@ from shmoogle.genai import types
 def get_args():
     parser = argparse.ArgumentParser(description="Chatbot")
     parser.add_argument("user_prompt", type=str, help="User prompt")
+    parser.add_argument("--verbose", action="store_true", help="Verbose output")
     args = parser.parse_args()
 
     class Args:
         prompt: str = args.user_prompt
+        verbose: bool = args.verbose
 
     return Args()
 
@@ -40,10 +42,11 @@ def main():
     if usage is None:
         raise RuntimeError("API request failed")
 
-    print(f"User prompt: {prompt}")
-    print(f"Prompt tokens: {usage.prompt_token_count}")
-    print(f"Response tokens: {usage.candidates_token_count}")
-    print("Response:")
+    if args.verbose:
+        print(f"User prompt: {prompt}")
+        print(f"Prompt tokens: {usage.prompt_token_count}")
+        print(f"Response tokens: {usage.candidates_token_count}")
+        print("Response:")
     print(ans.text())
 
 
