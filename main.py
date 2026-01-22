@@ -2,6 +2,7 @@ import os
 import argparse
 from dotenv import load_dotenv
 from shmoogle import genai
+from shmoogle.genai import types
 
 
 def get_args():
@@ -28,9 +29,11 @@ def main():
 
     prompt = args.prompt
 
+    messages = [types.Content(role="user", parts=[types.Part(text=prompt)])]
+
     ans = client.models.generate_content(
         model="gemini-2.5-flash",
-        contents=prompt,
+        contents=messages,
     )
 
     usage = ans.usage_metadata
