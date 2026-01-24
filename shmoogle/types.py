@@ -10,3 +10,8 @@ class Content:
     def __init__(self, role: str, parts: List[Part]):
         self.role = role
         self.parts = parts
+
+
+class GenerateContentConfig:
+    def __init__(self, system_instruction: str | None = None):
+        self.system_instrucion = system_instruction

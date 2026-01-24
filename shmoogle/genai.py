@@ -11,10 +11,22 @@ class UsageMetadata:
 class GenerateContentResponse:
     usage_metadata: UsageMetadata | None
 
-    def __init__(self, model: str, prompt: str | List[types.Content]):
+    def __init__(
+        self,
+        model: str,
+        prompt: str | List[types.Content],
+        config: types.GenerateContentConfig | None = None,
+    ):
         self.model = model
         self.prompt = prompt
-        ans = "idk, figure it out yourself"
+        self.config = config
+
+        ans = ""
+        if config is not None and config.system_instrucion:
+            ans += "I was given insctruction: " + config.system_instrucion
+            ans += "\nYet my answer is still:\n"
+        ans += "idk, figure it out yourself"
+
         self.answer = ans
         self.usage_metadata = UsageMetadata(len(prompt), len(ans))
 
@@ -23,8 +35,13 @@ class GenerateContentResponse:
 
 
 class Models:
-    def generate_content(self, model: str, contents: str | List[types.Content]):
-        return GenerateContentResponse(model, contents)
+    def generate_content(
+        self,
+        model: str,
+        contents: str | List[types.Content],
+        config: types.GenerateContentConfig | None = None,
+    ):
+        return GenerateContentResponse(model, contents, config)
 
 
 class Client:

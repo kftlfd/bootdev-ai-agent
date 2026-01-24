@@ -1,6 +1,7 @@
 import os
 import argparse
 from dotenv import load_dotenv
+import prompts
 from shmoogle import genai
 from shmoogle.genai import types
 
@@ -33,12 +34,13 @@ def main():
 
     messages = [types.Content(role="user", parts=[types.Part(text=prompt)])]
 
-    ans = client.models.generate_content(
+    response = client.models.generate_content(
         model="gemini-2.5-flash",
         contents=messages,
+        config=types.GenerateContentConfig(system_instruction=prompts.system_prompt),
     )
 
-    usage = ans.usage_metadata
+    usage = response.usage_metadata
     if usage is None:
         raise RuntimeError("API request failed")
 
@@ -47,7 +49,7 @@ def main():
         print(f"Prompt tokens: {usage.prompt_token_count}")
         print(f"Response tokens: {usage.candidates_token_count}")
         print("Response:")
-    print(ans.text())
+    print(response.text())
 
 
 if __name__ == "__main__":
