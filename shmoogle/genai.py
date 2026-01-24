@@ -1,5 +1,6 @@
 from typing import List
 import shmoogle.types as types
+import shmoogle.llm as llm
 
 
 class UsageMetadata:
@@ -10,6 +11,7 @@ class UsageMetadata:
 
 class GenerateContentResponse:
     usage_metadata: UsageMetadata | None
+    function_calls: List[types.FunctionCall] | None
 
     def __init__(
         self,
@@ -21,14 +23,11 @@ class GenerateContentResponse:
         self.prompt = prompt
         self.config = config
 
-        ans = ""
-        if config is not None and config.system_instrucion:
-            ans += "I was given insctruction: " + config.system_instrucion
-            ans += "\nYet my answer is still:\n"
-        ans += "idk, figure it out yourself"
+        res = llm.run(prompt, config)
 
-        self.answer = ans
-        self.usage_metadata = UsageMetadata(len(prompt), len(ans))
+        self.function_calls = res.funcs
+        self.answer = res.ans
+        self.usage_metadata = UsageMetadata(len(prompt), len(res.ans))
 
     def text(self) -> str:
         return self.answer

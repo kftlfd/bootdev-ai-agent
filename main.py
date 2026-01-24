@@ -4,6 +4,7 @@ from dotenv import load_dotenv
 import prompts
 from shmoogle import genai
 from shmoogle.genai import types
+from call_function import available_functions
 
 
 def get_args():
@@ -37,12 +38,18 @@ def main():
     response = client.models.generate_content(
         model="gemini-2.5-flash",
         contents=messages,
-        config=types.GenerateContentConfig(system_instruction=prompts.system_prompt),
+        config=types.GenerateContentConfig(
+            tools=[available_functions], system_instruction=prompts.system_prompt
+        ),
     )
 
     usage = response.usage_metadata
     if usage is None:
         raise RuntimeError("API request failed")
+
+    if response.function_calls:
+        for function_call in response.function_calls:
+            print(f"Calling function: {function_call.name}({function_call.args})")
 
     if args.verbose:
         print(f"User prompt: {prompt}")
