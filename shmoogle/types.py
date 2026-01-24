@@ -13,7 +13,7 @@ class Content:
         self.parts = parts
 
 
-Type = Enum("Type", ["STRING", "OBJECT"])
+Type = Enum("Type", ["STRING", "OBJECT", "LIST"])
 
 
 class Schema:

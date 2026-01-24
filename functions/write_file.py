@@ -1,4 +1,5 @@
 import os
+from shmoogle import types
 
 
 def write_file(working_directory, file_path, content):
@@ -23,3 +24,22 @@ def write_file(working_directory, file_path, content):
 
     except Exception:
         return f'Error: Failed to write to "{file_path}"'
+
+
+schema_write_file = types.FunctionDeclaration(
+    name="write_file",
+    description="Write contents to file",
+    parameters=types.Schema(
+        type=types.Type.OBJECT,
+        properties={
+            "file_path": types.Schema(
+                type=types.Type.STRING,
+                description="Path to file, relative to cwd",
+            ),
+            "content": types.Schema(
+                type=types.Type.STRING,
+                description="Contents to write",
+            ),
+        },
+    ),
+)

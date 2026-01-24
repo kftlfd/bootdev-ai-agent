@@ -25,9 +25,22 @@ def run(
 
     prompt_str = "\n".join(map(content_to_str, prompt))
 
-    if "what files" in prompt_str:
+    if "what files" in prompt_str or "list" in prompt_str:
         funcs.append(types.FunctionCall("get_files_info", {"directory": "."}))
         funcs.append(types.FunctionCall("get_files_info", {"directory": "pkg"}))
+
+    if "read" in prompt_str:
+        funcs.append(types.FunctionCall("get_file_content", {"file_path": "main.py"}))
+
+    if "write" in prompt_str:
+        funcs.append(
+            types.FunctionCall(
+                "write_file", {"file_path": "main.txt", "content": "hello"}
+            )
+        )
+
+    if "run" in prompt_str:
+        funcs.append(types.FunctionCall("run_python_file", {"file_path": "main.py"}))
 
     ans = ""
     if config is not None and config.system_instrucion:

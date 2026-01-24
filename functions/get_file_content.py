@@ -1,5 +1,6 @@
 import os
 import config
+from shmoogle import types
 
 
 def get_file_content(working_directory, file_path):
@@ -23,3 +24,18 @@ def get_file_content(working_directory, file_path):
             return file_content
     except Exception:
         return f'Error: Cannot read "{file_path}"'
+
+
+schema_get_file_content = types.FunctionDeclaration(
+    name="get_file_content",
+    description="Read file contents",
+    parameters=types.Schema(
+        type=types.Type.OBJECT,
+        properties={
+            "file_path": types.Schema(
+                type=types.Type.STRING,
+                description="Path to file, relative to current working directory",
+            ),
+        },
+    ),
+)

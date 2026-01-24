@@ -1,6 +1,7 @@
 import os
 import subprocess
 from typing import List
+from shmoogle import types
 
 
 def run_python_file(working_directory, file_path, args=None):
@@ -50,3 +51,19 @@ def run_python_file(working_directory, file_path, args=None):
 
     except Exception:
         return f'Error: Failed to execute "{file_path}"'
+
+
+schema_run_python_file = types.FunctionDeclaration(
+    name="run_python_file",
+    description="Run Python script",
+    parameters=types.Schema(
+        type=types.Type.OBJECT,
+        properties={
+            "file_path": types.Schema(
+                type=types.Type.STRING,
+                description="Path to .py file, relative to cwd",
+            ),
+            "args": types.Schema(type=types.Type.LIST, description="List of arguments"),
+        },
+    ),
+)
