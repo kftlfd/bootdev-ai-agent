@@ -2,9 +2,22 @@ from enum import Enum
 from typing import List
 
 
+class FunctionResponse:
+    def __init__(self, response: dict | None = None):
+        self.response = response
+
+
 class Part:
-    def __init__(self, text: str):
+    def __init__(self, text: str, function_response: FunctionResponse | None = None):
         self.text = text
+        self.function_response = function_response
+
+    @classmethod
+    def from_function_response(cls, name: str, response: dict):
+        text = f'Function call "{name}" response:'
+        for key, val in response.items():
+            text += f"\n{key}: {str(val)}"
+        return Part(text, FunctionResponse(response))
 
 
 class Content:

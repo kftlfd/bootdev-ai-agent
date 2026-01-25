@@ -23,24 +23,57 @@ def run(
 ) -> LLMResponse:
     funcs: List[types.FunctionCall] = []
 
+    def call_func(func_name: str, args: dict):
+        funcs.append(types.FunctionCall(func_name, args))
+
+    def list_files(dir: str):
+        call_func("get_files_info", {"directory": dir})
+
+    def read_file(file: str):
+        call_func("get_file_content", {"file_path": file})
+
+    def write_file(file: str, content: str):
+        call_func("write_file", {"file_path": file, "content": content})
+
+    def run_script(file: str, args: List[str] | None = None):
+        call_func("run_python_file", {"file_path": file, "args": args})
+
     prompt_str = "\n".join(map(content_to_str, prompt))
 
-    if "what files" in prompt_str or "list" in prompt_str:
-        funcs.append(types.FunctionCall("get_files_info", {"directory": "."}))
-        funcs.append(types.FunctionCall("get_files_info", {"directory": "pkg"}))
+    def p(*search_terms: str):
+        return any(term in prompt_str for term in search_terms)
 
-    if "read" in prompt_str:
-        funcs.append(types.FunctionCall("get_file_content", {"file_path": "main.py"}))
+    if p("what files"):
+        for term, dir in [
+            ("root", "."),
+            ("pkg", "pkg"),
+        ]:
+            if p(term):
+                list_files(dir)
 
-    if "write" in prompt_str:
-        funcs.append(
-            types.FunctionCall(
-                "write_file", {"file_path": "main.txt", "content": "hello"}
-            )
-        )
+    if p("read", "get", "content"):
+        for term in [
+            "main.py",
+            "lorem.txt",
+        ]:
+            if p(term):
+                read_file(term)
 
-    if "run" in prompt_str:
-        funcs.append(types.FunctionCall("run_python_file", {"file_path": "main.py"}))
+    if p("write", "create"):
+        for file, content in [
+            ("main.txt", "hello"),
+            ("README.md", "# calculator"),
+        ]:
+            if p(file):
+                write_file(file, content)
+
+    if p("run"):
+        for terms, file, args in [
+            (["main"], "main.py", None),
+            (["tests"], "tests.py", None),
+        ]:
+            if p(*terms):
+                run_script(file, args)
 
     ans = ""
     if config is not None and config.system_instrucion:

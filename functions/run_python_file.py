@@ -4,7 +4,7 @@ from typing import List
 from shmoogle import types
 
 
-def run_python_file(working_directory, file_path, args=None):
+def run_python_file(working_directory, file_path, args: List[str] | None = None):
     try:
         workdir = os.path.abspath(working_directory)
 
