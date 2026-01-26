@@ -26,6 +26,11 @@ class Content:
         self.parts = parts
 
 
+class Candidate:
+    def __init__(self, content: Content | None = None):
+        self.content = content
+
+
 Type = Enum("Type", ["STRING", "OBJECT", "LIST"])
 
 

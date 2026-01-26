@@ -3,9 +3,15 @@ from shmoogle import types
 
 
 class LLMResponse:
-    def __init__(self, ans: str, funcs: List[types.FunctionCall] | None):
+    def __init__(
+        self,
+        ans: str,
+        funcs: List[types.FunctionCall] | None = None,
+        candidates: List[types.Candidate] | None = None,
+    ):
         self.ans = ans
         self.funcs = funcs
+        self.candidates = candidates
 
 
 def content_to_str(content: types.Content | str) -> str:
@@ -18,9 +24,25 @@ def content_to_str(content: types.Content | str) -> str:
     return out
 
 
+def has_prev_response(content: str | List[types.Content]) -> bool:
+    if isinstance(content, str):
+        return False
+
+    return any(c.role == "agent" for c in content)
+
+
 def run(
     prompt: str | List[types.Content], config: types.GenerateContentConfig | None
 ) -> LLMResponse:
+    ans = ""
+    if config is not None and config.system_instrucion:
+        ans += "I was given insctruction: " + config.system_instrucion
+        ans += "\nYet my answer is still:\n"
+    ans += "idk, figure it out yourself"
+
+    if has_prev_response(prompt):
+        return LLMResponse(ans)
+
     funcs: List[types.FunctionCall] = []
 
     def call_func(func_name: str, args: dict):
@@ -75,10 +97,15 @@ def run(
             if p(*terms):
                 run_script(file, args)
 
-    ans = ""
-    if config is not None and config.system_instrucion:
-        ans += "I was given insctruction: " + config.system_instrucion
-        ans += "\nYet my answer is still:\n"
-    ans += "idk, figure it out yourself"
+    if p("how does the calculator render"):
+        list_files(".")
+        read_file("pkg/render.py")
 
-    return LLMResponse(ans, funcs if funcs else None)
+    if funcs:
+        return LLMResponse(
+            "",
+            funcs,
+            [types.Candidate(types.Content(role="agent", parts=[types.Part("")]))],
+        )
+
+    return LLMResponse(ans)

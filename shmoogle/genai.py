@@ -12,6 +12,7 @@ class UsageMetadata:
 class GenerateContentResponse:
     usage_metadata: UsageMetadata | None
     function_calls: List[types.FunctionCall] | None
+    candidates: List[types.Candidate] | None
 
     def __init__(
         self,
@@ -27,6 +28,7 @@ class GenerateContentResponse:
 
         self.function_calls = res.funcs
         self.answer = res.ans
+        self.candidates = res.candidates
         self.usage_metadata = UsageMetadata(len(prompt), len(res.ans))
 
     def text(self) -> str:
