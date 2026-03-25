@@ -30,3 +30,7 @@ A [boot.dev]() AI-chatbot/agent project
    source .venv/bin/activate
    python main.py "your prompt here"
    ```
+
+## AI providers
+
+By default, a mock of `google-genai` package is used. To use the actual `google-genai` and Google models, rename or delete the `google/` directory, and be sure to add the actual API key to `.env`.
