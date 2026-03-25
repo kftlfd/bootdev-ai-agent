@@ -31,12 +31,16 @@ class Candidate:
         self.content = content
 
 
-Type = Enum("Type", ["STRING", "OBJECT", "LIST"])
+Type = Enum("Type", ["STRING", "OBJECT", "ARRAY"])
 
 
 class Schema:
     def __init__(
-        self, type: Type, description: str | None = None, properties: dict | None = None
+        self,
+        type: Type,
+        description: str | None = None,
+        properties: dict | None = None,
+        items: "Schema | None" = None,
     ):
         self.type = type
         self.description = description

@@ -1,5 +1,6 @@
 from typing import List
-from shmoogle import types
+
+from . import types
 
 
 class LLMResponse:

@@ -1,0 +1,3 @@
+"""
+mocks of `google-genai`
+"""
