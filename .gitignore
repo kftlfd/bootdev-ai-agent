@@ -9,4 +9,7 @@ wheels/
 # Virtual environments
 .venv
 
+# Ruff
+.ruff_cache
+
 /.env
