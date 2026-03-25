@@ -5,8 +5,8 @@ from typing import List
 from dotenv import load_dotenv
 import config
 import prompts
-from shmoogle import genai
-from shmoogle.genai import types
+from google import genai
+from google.genai import types
 from call_function import available_functions, call_function
 
 
@@ -53,6 +53,8 @@ def main():
         usage = response.usage_metadata
         if usage is None:
             raise RuntimeError("API request failed")
+        if usage.prompt_token_count is None or usage.candidates_token_count is None:
+            raise RuntimeError("API request failed")
         prompt_tokens += usage.prompt_token_count
         response_tokens += usage.candidates_token_count
 
@@ -88,7 +90,7 @@ def main():
             print(f"Prompt tokens: {prompt_tokens}")
             print(f"Response tokens: {response_tokens}")
             print("Response:")
-        print(response.text())
+        print(response.text)
         return
 
     print(

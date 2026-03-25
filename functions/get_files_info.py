@@ -1,5 +1,5 @@
 import os
-from shmoogle import types
+from google.genai import types
 
 
 def get_files_info(working_directory, directory="."):

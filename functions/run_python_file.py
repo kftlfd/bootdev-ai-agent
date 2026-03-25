@@ -1,7 +1,7 @@
 import os
 import subprocess
 from typing import List
-from shmoogle import types
+from google.genai import types
 
 
 def run_python_file(working_directory, file_path, args: List[str] | None = None):
@@ -63,7 +63,14 @@ schema_run_python_file = types.FunctionDeclaration(
                 type=types.Type.STRING,
                 description="Path to .py file, relative to cwd",
             ),
-            "args": types.Schema(type=types.Type.LIST, description="List of arguments"),
+            "args": types.Schema(
+                type=types.Type.ARRAY,
+                items=types.Schema(
+                    type=types.Type.STRING,
+                    description="Optional argument to pass to the Python file.",
+                ),
+                description="List of optional arguments to pass to the Python file.",
+            ),
         },
     ),
 )

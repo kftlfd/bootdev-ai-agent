@@ -1,6 +1,6 @@
 import os
 import config
-from shmoogle import types
+from google.genai import types
 
 
 def get_file_content(working_directory, file_path):
