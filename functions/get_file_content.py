@@ -1,6 +1,8 @@
 import os
-import config
+
 from google.genai import types
+
+import config
 
 
 def get_file_content(working_directory, file_path):

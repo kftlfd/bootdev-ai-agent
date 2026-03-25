@@ -1,12 +1,14 @@
+import argparse
 import os
 import sys
-import argparse
 from typing import List
+
 from dotenv import load_dotenv
-import config
-import prompts
 from google import genai
 from google.genai import types
+
+import config
+import prompts
 from call_function import available_functions, call_function
 
 
