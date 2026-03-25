@@ -36,9 +36,9 @@ def run(
     prompt: str | List[types.Content], config: types.GenerateContentConfig | None
 ) -> LLMResponse:
     ans = ""
-    if config is not None and config.system_instrucion:
-        ans += "I was given insctruction: " + config.system_instrucion
-        ans += "\nYet my answer is still:\n"
+    # if config is not None and config.system_instrucion:
+    #     ans += "I was given insctruction: " + config.system_instrucion
+    #     ans += "\nYet my answer is still:\n"
     ans += "idk, figure it out yourself"
 
     if has_prev_response(prompt):
