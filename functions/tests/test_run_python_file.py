@@ -1,4 +1,8 @@
+import sys
+from pathlib import Path
 from typing import List
+
+sys.path.append(str(Path(__file__).resolve().parent.parent.parent))
 
 from functions.run_python_file import run_python_file
 
